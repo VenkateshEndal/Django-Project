@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Applicants for "{{ job.title }}"</h2>
+<table class="table">
+  <thead>
+    <tr><th>Username</th><th>Email</th><th>Applied On</th><th>Resume</th></tr>
+  </thead>
+  <tbody>
+    {% for app in applicants %}
+      <tr>
+        <td>{{ app.applicant.username }}</td>
+        <td>{{ app.applicant.email }}</td>
+        <td>{{ app.applied_on|date:"d M Y H:i" }}</td>
+        <td>
+          {% if app.applicant.resume %}
+            <a href="{{ app.applicant.resume.url }}" target="_blank">Download</a>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">No applicants yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
